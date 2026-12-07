@@ -43,8 +43,7 @@
     "claude-acp": {
       "favorite_config_option_values": {
         "model": [
-          "claude-fable-5-2",
-          "claude-fable-5-1[1m]"
+          "claude-fable-5-2"
         ]
       },
       "default_config_options": {
