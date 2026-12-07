@@ -8,6 +8,11 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
   "markdown_preview": {
     // "limit_content_width": true
   },
@@ -36,10 +41,15 @@
   },
   "agent_servers": {
     "claude-acp": {
+      "favorite_config_option_values": {
+        "model": [
+          "claude-fable-5-1[1m]"
+        ]
+      },
       "default_config_options": {
         "fast": false,
         "effort": "default",
-        "model": "claude-fable-5[1m]",
+        "model": "opus",
         "mode": "auto",
       },
       "type": "registry",
@@ -70,9 +80,9 @@
     "file_icons": true,
   },
   "project_panel": {
+    "folder_indicator": "icon",
     "default_width": 333.0,
     "file_icons": true,
-    "folder_icons": true,
     "indent_size": 20.0,
     "auto_fold_dirs": false,
     "bold_folder_labels": false,
@@ -93,6 +103,9 @@
   },
 
   "agent": {
+    "sandbox_permissions": {
+      "allow_unsandboxed": true
+    },
     "default_profile": "write",
     "max_content_width": 1800.0,
     "limit_content_width": false,
@@ -105,29 +118,47 @@
       {
         "provider": "anthropic",
         "model": "claude-fable-5",
+        "enable_thinking": false
       },
       {
         "provider": "anthropic",
         "model": "claude-opus-5",
+        "enable_thinking": false
       },
       {
         "provider": "anthropic",
         "model": "claude-opus-5-latest",
+        "enable_thinking": false
       },
       {
         "provider": "zed.dev",
         "model": "claude-opus-5",
+        "enable_thinking": false
       },
+      {
+        "provider": "omlx",
+        "model": "gemma-4-12B-4bit",
+        "enable_thinking": false
+      },
+      {
+        "provider": "omlx",
+        "model": "Qwen3.5-9B-MLX-4bit",
+        "enable_thinking": false
+      },
+      {
+        "provider": "omlx",
+        "model": "Ornith-1.0-9B-4bit",
+        "enable_thinking": false
+      }
     ],
 
     "message_editor_min_lines": 3,
     "use_modifier_to_send": true,
 
     "default_model": {
-      "effort": "high",
       "enable_thinking": false,
-      "provider": "zed.dev",
-      "model": "claude-opus-5",
+      "provider": "omlx",
+      "model": "Qwen3.5-9B-MLX-4bit",
     },
   },
 
@@ -245,23 +276,61 @@
     },
   },
 
-  // "language_models": {
-  //   "ollama": {
-  //     "api_url": "http://127.0.0.1:11434",
-  //     "available_models": [
-  //       {
-  //         "name": "qwen2.5-coder:0.5b",
-  //         "display_name": "Qwen2.5 Coder 0.5B",
-  //         "max_tokens": 32768,
-  //         "supports_images": false
-  //       },
-  //       {
-  //         "name": "qwen2.5-coder:1.5b",
-  //         "display_name": "Qwen2.5 Coder 1.5B",
-  //         "max_tokens": 32768,
-  //         "supports_images": false
-  //       }
-  //     ]
-  //   }
-  // }
+  "language_models": {
+    "openai_compatible": {
+      "omlx": {
+        "api_url": "http://bellas-mac-mini.local:8000/v1",
+        "available_models": [
+          {
+            "name": "Ornith-1.0-9B-4bit",
+            "display_name": "Ornith 1.0 9B (oMLX)",
+            "max_tokens": 32768,
+            "max_output_tokens": 4096,
+            "max_completion_tokens": 4096,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true,
+              "interleaved_reasoning": false,
+              "max_tokens_parameter": false
+            }
+          },
+          {
+            "name": "Qwen3.5-9B-MLX-4bit",
+            "display_name": "Qwen3.5 9B (oMLX)",
+            "max_tokens": 32768,
+            "max_output_tokens": 4096,
+            "max_completion_tokens": 4096,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true,
+              "interleaved_reasoning": false,
+              "max_tokens_parameter": false
+            }
+          },
+          {
+            "name": "gemma-4-12B-4bit",
+            "display_name": "Gemma 4 12B (oMLX)",
+            "max_tokens": 32768,
+            "max_output_tokens": 4096,
+            "max_completion_tokens": 4096,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true,
+              "interleaved_reasoning": false,
+              "max_tokens_parameter": false
+            }
+          }
+        ]
+      }
+    }
+  }
 }
