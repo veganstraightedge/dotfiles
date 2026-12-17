@@ -7,7 +7,6 @@ tap 'heroku/brew',      trusted: true
 # brew is for Terminal/CLI libraries/software
 # brew install gh
 brew 'check_postgres'
-brew 'cyberduck'
 brew 'exif'
 brew 'exiftool'
 brew 'ffmpeg'
